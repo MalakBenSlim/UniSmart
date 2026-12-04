@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<students xmlns="http://xml.unismart.edu/student"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://xml.unismart.edu/student student.xsd">
+    <student id="1">
+        <studentNumber>ETU-2025-101</studentNumber>
+        <fullName>Lina Alami</fullName>
+        <email>lina.alami@unismart.edu</email>
+        <birthDate>2004-05-14</birthDate>
+        <departmentCode>INFO</departmentCode>
+        <classCode>GL-L3</classCode>
+        <academicLevel>L3</academicLevel>
+        <academicStatus>EXCELLENT</academicStatus>
+        <isTutor>true</isTutor>
+    </student>
+    <student id="2">
+        <studentNumber>ETU-2025-102</studentNumber>
+        <fullName>Omar Tazi</fullName>
+        <email>omar.tazi@unismart.edu</email>
+        <birthDate>2004-09-22</birthDate>
+        <departmentCode>INFO</departmentCode>
+        <classCode>GL-L3</classCode>
+        <academicLevel>L3</academicLevel>
+        <academicStatus>PROBATION</academicStatus>
+        <isTutor>false</isTutor>
+    </student>
+    <student id="3">
+        <studentNumber>ETU-2025-103</studentNumber>
+        <fullName>Sara Idrissi</fullName>
+        <email>sara.idrissi@unismart.edu</email>
+        <birthDate>2003-11-08</birthDate>
+        <departmentCode>INFO</departmentCode>
+        <classCode>SOA-M1</classCode>
+        <academicLevel>M1</academicLevel>
+        <academicStatus>REGULAR</academicStatus>
+        <isTutor>true</isTutor>
+    </student>
+</students>

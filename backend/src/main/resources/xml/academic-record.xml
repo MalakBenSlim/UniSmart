@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<academicRecords xmlns="http://xml.unismart.edu/record"
+                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                 xsi:schemaLocation="http://xml.unismart.edu/record academic-record.xsd">
+    <record>
+        <studentNumber>ETU-2025-101</studentNumber>
+        <studentName>Lina Alami</studentName>
+        <classCode>GL-L3</classCode>
+        <academicYear>2025-2026</academicYear>
+        <overallAverage>16.45</overallAverage>
+        <unjustifiedAbsences>0</unjustifiedAbsences>
+        <courses>
+            <course>
+                <code>SOA-301</code>
+                <title>Architecture SOA et Services Web</title>
+                <credits>5</credits>
+                <average>16.90</average>
+                <validated>true</validated>
+            </course>
+            <course>
+                <code>JAVA-302</code>
+                <title>Programmation Java Avancée</title>
+                <credits>5</credits>
+                <average>16.00</average>
+                <validated>true</validated>
+            </course>
+        </courses>
+    </record>
+    <record>
+        <studentNumber>ETU-2025-102</studentNumber>
+        <studentName>Omar Tazi</studentName>
+        <classCode>GL-L3</classCode>
+        <academicYear>2025-2026</academicYear>
+        <overallAverage>9.23</overallAverage>
+        <unjustifiedAbsences>4</unjustifiedAbsences>
+        <courses>
+            <course>
+                <code>SOA-301</code>
+                <title>Architecture SOA et Services Web</title>
+                <credits>5</credits>
+                <average>7.50</average>
+                <validated>false</validated>
+            </course>
+            <course>
+                <code>JAVA-302</code>
+                <title>Programmation Java Avancée</title>
+                <credits>5</credits>
+                <average>8.50</average>
+                <validated>false</validated>
+            </course>
+            <course>
+                <code>BDD-303</code>
+                <title>Bases de Données Avancées</title>
+                <credits>4</credits>
+                <average>12.50</average>
+                <validated>true</validated>
+            </course>
+        </courses>
+    </record>
+</academicRecords>

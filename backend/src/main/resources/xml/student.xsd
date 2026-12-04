@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://xml.unismart.edu/student"
+           xmlns:tns="http://xml.unismart.edu/student"
+           elementFormDefault="qualified">
+
+    <xs:simpleType name="StudentNumberType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="ETU-[0-9]{4}-[0-9]{3,6}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="EmailType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[^@]+@unismart\.edu"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="AcademicStatusType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="EXCELLENT"/>
+            <xs:enumeration value="REGULAR"/>
+            <xs:enumeration value="AT_RISK"/>
+            <xs:enumeration value="PROBATION"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:element name="students">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="student" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="studentNumber" type="tns:StudentNumberType"/>
+                            <xs:element name="fullName" type="xs:string"/>
+                            <xs:element name="email" type="tns:EmailType"/>
+                            <xs:element name="birthDate" type="xs:date"/>
+                            <xs:element name="departmentCode" type="xs:string"/>
+                            <xs:element name="classCode" type="xs:string"/>
+                            <xs:element name="academicLevel">
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:enumeration value="L1"/>
+                                        <xs:enumeration value="L2"/>
+                                        <xs:enumeration value="L3"/>
+                                        <xs:enumeration value="M1"/>
+                                        <xs:enumeration value="M2"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="academicStatus" type="tns:AcademicStatusType"/>
+                            <xs:element name="isTutor" type="xs:boolean"/>
+                        </xs:sequence>
+                        <xs:attribute name="id" type="xs:positiveInteger" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+        <xs:unique name="uniqueStudentNumber">
+            <xs:selector xpath="tns:student"/>
+            <xs:field xpath="tns:studentNumber"/>
+        </xs:unique>
+    </xs:element>
+</xs:schema>

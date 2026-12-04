@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://xml.unismart.edu/teacher"
+           xmlns:tns="http://xml.unismart.edu/teacher"
+           elementFormDefault="qualified">
+
+    <xs:element name="teachers">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="teacher" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="employeeCode">
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:pattern value="ENS-[0-9]{4}-[0-9]{2,5}"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="fullName" type="xs:string"/>
+                            <xs:element name="email" type="xs:string"/>
+                            <xs:element name="grade" type="xs:string"/>
+                            <xs:element name="specialization" type="xs:string"/>
+                            <xs:element name="departmentCode" type="xs:string"/>
+                            <xs:element name="courses">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="courseCode" type="xs:string" maxOccurs="unbounded"/>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                        <xs:attribute name="id" type="xs:positiveInteger" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+        <xs:unique name="uniqueEmployeeCode">
+            <xs:selector xpath="tns:teacher"/>
+            <xs:field xpath="tns:employeeCode"/>
+        </xs:unique>
+    </xs:element>
+</xs:schema>

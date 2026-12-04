@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://xml.unismart.edu/record"
+           xmlns:tns="http://xml.unismart.edu/record"
+           elementFormDefault="qualified">
+
+    <xs:simpleType name="GradeScoreType">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="0.00"/>
+            <xs:maxInclusive value="20.00"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:element name="academicRecords">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="record" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="studentNumber" type="xs:string"/>
+                            <xs:element name="studentName" type="xs:string"/>
+                            <xs:element name="classCode" type="xs:string"/>
+                            <xs:element name="academicYear" type="xs:string"/>
+                            <xs:element name="overallAverage" type="tns:GradeScoreType"/>
+                            <xs:element name="unjustifiedAbsences" type="xs:nonNegativeInteger"/>
+                            <xs:element name="courses">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="course" maxOccurs="unbounded">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element name="code" type="xs:string"/>
+                                                    <xs:element name="title" type="xs:string"/>
+                                                    <xs:element name="credits" type="xs:positiveInteger"/>
+                                                    <xs:element name="average" type="tns:GradeScoreType"/>
+                                                    <xs:element name="validated" type="xs:boolean"/>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

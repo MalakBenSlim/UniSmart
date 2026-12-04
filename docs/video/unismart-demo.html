@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>UniSmart — Démonstration Complète de l'Interface</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: #091020; color: #f8fafc;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 1.25rem;
+    }
+    header {
+      width: 100%; max-width: 1120px; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;
+    }
+    h1 { font-size: 1.15rem; margin: 0; }
+    .controls { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+    button {
+      background: #2563eb; color: #fff; border: none; border-radius: 8px;
+      padding: 0.55rem 1rem; font-weight: 600; cursor: pointer; font-size: 0.88rem;
+    }
+    button.sec { background: #1e293b; border: 1px solid #334155; }
+    button.green { background: #16a34a; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .stage {
+      width: 100%; max-width: 1120px; aspect-ratio: 16 / 9;
+      background: #0f172a; border-radius: 14px; overflow: hidden;
+      border: 1px solid #1e293b; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    canvas { width: 100%; height: 100%; display: block; }
+    .timeline {
+      width: 100%; max-width: 1120px; display: flex; gap: 0.35rem; margin-top: 0.9rem;
+    }
+    .dot {
+      flex: 1; height: 8px; border-radius: 999px; background: #1e293b; cursor: pointer; transition: background 0.2s;
+    }
+    .dot.active { background: #3b82f6; }
+    .dot.done { background: #16a34a; }
+    .status { margin-top: 0.65rem; font-size: 0.85rem; color: #94a3b8; max-width: 1120px; width: 100%; display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>UniSmart · Démonstration Complète de l'Interface (4 Profils &amp; 8 Modules)</h1>
+    <div class="controls">
+      <button id="prevBtn" class="sec">◀ Précédent</button>
+      <button id="playBtn">▶ Lire la démo</button>
+      <button id="nextBtn" class="sec">Suivant ▶</button>
+      <button id="exportBtn" class="green">⬇ Exporter la démo (.webm)</button>
+    </div>
+  </header>
+
+  <div class="stage">
+    <canvas id="canvas" width="1920" height="1080"></canvas>
+  </div>
+
+  <div class="timeline" id="timeline"></div>
+  <div class="status">
+    <span id="statusText">Prêt · Vidéo 100 % dédiée à la démonstration de l'interface UniSmart.</span>
+    <span id="slideCounter">Écran 1 / 15</span>
+  </div>
+
+  <script>
+    const TOTAL = 15;
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const statusText = document.getElementById('statusText');
+    const slideCounter = document.getElementById('slideCounter');
+    const timeline = document.getElementById('timeline');
+    const playBtn = document.getElementById('playBtn');
+    const exportBtn = document.getElementById('exportBtn');
+
+    let idx = 0;
+    let playing = false;
+    let currentAudio = null;
+    const images = [];
+
+    for (let i = 1; i <= TOTAL; i++) {
+      const num = String(i).padStart(2, '0');
+      const img = new Image();
+      img.src = `demo_slides/demo_${num}.png`;
+      images.push(img);
+
+      const dot = document.createElement('div');
+      dot.className = 'dot' + (i === 1 ? ' active' : '');
+      dot.onclick = () => { stopPlayback(); showSlide(i - 1); };
+      timeline.appendChild(dot);
+    }
+
+    function updateDots() {
+      [...timeline.children].forEach((el, i) => {
+        el.className = 'dot' + (i === idx ? ' active' : i < idx ? ' done' : '');
+      });
+      slideCounter.textContent = `Écran ${idx + 1} / ${TOTAL}`;
+    }
+
+    function showSlide(i) {
+      idx = Math.max(0, Math.min(TOTAL - 1, i));
+      const img = images[idx];
+      if (img.complete) {
+        ctx.drawImage(img, 0, 0, 1920, 1080);
+      } else {
+        img.onload = () => ctx.drawImage(img, 0, 0, 1920, 1080);
+      }
+      updateDots();
+    }
+
+    function stopPlayback() {
+      playing = false;
+      playBtn.textContent = '▶ Lire la démo';
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+    }
+
+    function playSlide(i) {
+      if (!playing) return;
+      showSlide(i);
+      const num = String(i + 1).padStart(2, '0');
+      const audio = new Audio(`demo_audio/demo_${num}.wav`);
+      currentAudio = audio;
+      statusText.textContent = `Démonstration en cours : Écran ${i + 1} / ${TOTAL}`;
+      audio.onended = () => {
+        if (!playing) return;
+        if (i + 1 < TOTAL) {
+          playSlide(i + 1);
+        } else {
+          stopPlayback();
+          statusText.textContent = 'Démonstration terminée.';
+        }
+      };
+      audio.play().catch(() => {
+        statusText.textContent = 'Erreur lecture audio (utilisez http://localhost:8090/unismart-demo.html).';
+        stopPlayback();
+      });
+    }
+
+    playBtn.onclick = () => {
+      if (playing) {
+        stopPlayback();
+        statusText.textContent = 'En pause.';
+      } else {
+        playing = true;
+        playBtn.textContent = '⏸ Pause';
+        playSlide(idx);
+      }
+    };
+
+    document.getElementById('prevBtn').onclick = () => { stopPlayback(); showSlide(idx - 1); };
+    document.getElementById('nextBtn').onclick = () => { stopPlayback(); showSlide(idx + 1); };
+
+    exportBtn.onclick = async () => {
+      stopPlayback();
+      exportBtn.disabled = true;
+      statusText.textContent = 'Export vidéo en cours... Ne fermez pas cet onglet (15 écrans).';
+
+      const audioCtx = new AudioContext();
+      const dest = audioCtx.createMediaStreamDestination();
+      const videoStream = canvas.captureStream(30);
+      const combined = new MediaStream([...videoStream.getVideoTracks(), ...dest.stream.getAudioTracks()]);
+      const recorder = new MediaRecorder(combined, { mimeType: 'video/webm;codecs=vp9,opus' });
+      const chunks = [];
+      recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'UniSmart-Demo-Interface.webm';
+        a.click();
+        exportBtn.disabled = false;
+        statusText.textContent = 'Vidéo exportée : UniSmart-Demo-Interface.webm !';
+      };
+
+      recorder.start();
+      for (let i = 0; i < TOTAL; i++) {
+        showSlide(i);
+        const num = String(i + 1).padStart(2, '0');
+        const resp = await fetch(`demo_audio/demo_${num}.wav`);
+        const buf = await audioCtx.decodeAudioData(await resp.arrayBuffer());
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        src.connect(dest);
+        src.connect(audioCtx.destination);
+        statusText.textContent = `Enregistrement démo : Écran ${i + 1} / ${TOTAL}...`;
+        await new Promise(resolve => {
+          src.onended = resolve;
+          src.start();
+        });
+      }
+      recorder.stop();
+    };
+
+    showSlide(0);
+  </script>
+</body>
+</html>

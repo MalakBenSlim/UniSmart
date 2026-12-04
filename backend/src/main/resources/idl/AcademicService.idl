@@ -1,0 +1,26 @@
+// =============================================================================
+// UniSmart - Contrat OMG CORBA IDL (Correspondance Applications Réparties / SOA)
+// Equivalent distribué du contrat WSDL (SOAP) et des ressources REST (/api/*)
+// =============================================================================
+
+module unismart {
+
+    struct StudentRecordIDL {
+        long studentId;
+        string studentNumber;
+        string fullName;
+        double overallAverage;
+        string academicStatus;
+    };
+
+    exception AcademicFault {
+        string code;
+        string message;
+    };
+
+    interface AcademicCorbaService {
+        StudentRecordIDL getStudentRecord(in long studentId) raises (AcademicFault);
+        double calculateAverage(in long studentId) raises (AcademicFault);
+        string generateCertificate(in long studentId, in string certType) raises (AcademicFault);
+    };
+};

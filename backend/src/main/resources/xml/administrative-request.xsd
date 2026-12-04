@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://xml.unismart.edu/request"
+           xmlns:tns="http://xml.unismart.edu/request"
+           elementFormDefault="qualified">
+
+    <xs:simpleType name="RequestTypeEnum">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="ENROLLMENT_CERTIFICATE"/>
+            <xs:enumeration value="TRANSCRIPT"/>
+            <xs:enumeration value="ATTENDANCE_CERTIFICATE"/>
+            <xs:enumeration value="GRADE_APPEAL"/>
+            <xs:enumeration value="INFO_CORRECTION"/>
+            <xs:enumeration value="OTHER"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="RequestStatusEnum">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="PENDING"/>
+            <xs:enumeration value="IN_PROGRESS"/>
+            <xs:enumeration value="APPROVED"/>
+            <xs:enumeration value="REJECTED"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:element name="administrativeRequests">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="request" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="referenceNumber">
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:pattern value="REQ-[0-9]{4}-[0-9]{4}"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="studentNumber" type="xs:string"/>
+                            <xs:element name="studentName" type="xs:string"/>
+                            <xs:element name="requestType" type="tns:RequestTypeEnum"/>
+                            <xs:element name="createdAt" type="xs:dateTime"/>
+                            <xs:element name="description" type="xs:string"/>
+                            <xs:element name="status" type="tns:RequestStatusEnum"/>
+                        </xs:sequence>
+                        <xs:attribute name="id" type="xs:positiveInteger" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+        <xs:unique name="uniqueRefNumber">
+            <xs:selector xpath="tns:request"/>
+            <xs:field xpath="tns:referenceNumber"/>
+        </xs:unique>
+    </xs:element>
+</xs:schema>

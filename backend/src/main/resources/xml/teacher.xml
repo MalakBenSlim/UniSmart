@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<teachers xmlns="http://xml.unismart.edu/teacher"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://xml.unismart.edu/teacher teacher.xsd">
+    <teacher id="1">
+        <employeeCode>ENS-2021-01</employeeCode>
+        <fullName>Youssef Mansouri</fullName>
+        <email>prof.mansouri@unismart.edu</email>
+        <grade>Professeur Habilité</grade>
+        <specialization>Architecture SOA et Services Web</specialization>
+        <departmentCode>INFO</departmentCode>
+        <courses>
+            <courseCode>SOA-301</courseCode>
+            <courseCode>JAVA-302</courseCode>
+        </courses>
+    </teacher>
+    <teacher id="2">
+        <employeeCode>ENS-2022-07</employeeCode>
+        <fullName>Nadia Bennani</fullName>
+        <email>prof.bennani@unismart.edu</email>
+        <grade>Maître de Conférences</grade>
+        <specialization>Algorithmique et Bases de Données</specialization>
+        <departmentCode>INFO</departmentCode>
+        <courses>
+            <courseCode>BDD-303</courseCode>
+        </courses>
+    </teacher>
+</teachers>

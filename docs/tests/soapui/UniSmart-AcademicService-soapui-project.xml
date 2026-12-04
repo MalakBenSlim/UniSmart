@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project id="unismart-soapui-2026" activeEnvironment="Default" name="UniSmart-AcademicService" resourceRoot="" soapui-version="5.7.0" xmlns:con="http://eviware.com/soapui/config">
+  <con:settings/>
+  <con:interface xsi:type="con:WsdlInterface" id="iface-academic" wsaVersion="NONE" name="AcademicServicePortBinding" type="wsdl" bindingName="{http://soap.unismart.edu/}AcademicServicePortBinding" soapVersion="1_1" anonymous="optional" definition="http://localhost:8085/ws/academic?wsdl" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <con:settings/>
+    <con:definitionCache type="TEXT" rootPart="http://localhost:8085/ws/academic?wsdl"/>
+    <con:endpoints>
+      <con:endpoint>http://localhost:8085/ws/academic</con:endpoint>
+      <con:endpoint>http://localhost:8080/unismart-backend/ws/academic</con:endpoint>
+    </con:endpoints>
+
+    <con:operation id="op-getStudentById" isOneWay="false" action="" name="getStudentById" bindingOperationName="getStudentById" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+      <con:call id="call-getStudentById-ok" name="Success - Student 1">
+        <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.unismart.edu/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <soap:getStudentById>
+         <studentId>1</studentId>
+      </soap:getStudentById>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+      </con:call>
+      <con:call id="call-getStudentById-fault" name="SOAP Fault - Not Found (99999)">
+        <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.unismart.edu/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <soap:getStudentById>
+         <studentId>99999</studentId>
+      </soap:getStudentById>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+      </con:call>
+    </con:operation>
+
+    <con:operation id="op-getStudentTranscript" isOneWay="false" action="" name="getStudentTranscript" bindingOperationName="getStudentTranscript" type="Request-Response" anonymous="optional">
+      <con:call id="call-transcript" name="Transcript Student 2">
+        <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.unismart.edu/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <soap:getStudentTranscript>
+         <studentId>2</studentId>
+         <academicYear>2025-2026</academicYear>
+      </soap:getStudentTranscript>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+      </con:call>
+    </con:operation>
+
+    <con:operation id="op-calculateAverage" isOneWay="false" action="" name="calculateAverage" bindingOperationName="calculateAverage" type="Request-Response" anonymous="optional">
+      <con:call id="call-avg" name="Calculate Average Student 1">
+        <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.unismart.edu/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <soap:calculateAverage>
+         <studentId>1</studentId>
+      </soap:calculateAverage>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+      </con:call>
+    </con:operation>
+
+    <con:operation id="op-getAcademicStatus" isOneWay="false" action="" name="getAcademicStatus" bindingOperationName="getAcademicStatus" type="Request-Response" anonymous="optional">
+      <con:call id="call-status" name="Academic Status Student 2 (AT_RISK/PROBATION)">
+        <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.unismart.edu/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <soap:getAcademicStatus>
+         <studentId>2</studentId>
+      </soap:getAcademicStatus>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+      </con:call>
+    </con:operation>
+
+    <con:operation id="op-generateCertificate" isOneWay="false" action="" name="generateCertificate" bindingOperationName="generateCertificate" type="Request-Response" anonymous="optional">
+      <con:call id="call-cert" name="Generate Enrollment Certificate">
+        <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.unismart.edu/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <soap:generateCertificate>
+         <studentId>1</studentId>
+         <certificateType>ENROLLMENT_CERTIFICATE</certificateType>
+      </soap:generateCertificate>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+      </con:call>
+    </con:operation>
+  </con:interface>
+  <con:properties/>
+  <con:wssContainer/>
+  <con:oAuth2ProfileContainer/>
+  <con:oAuth1ProfileContainer/>
+</con:soapui-project>

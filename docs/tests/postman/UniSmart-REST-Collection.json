@@ -1,0 +1,169 @@
+{
+  "info": {
+    "_postman_id": "a7e9b5a0-2026-4c00-9000-unismart0001",
+    "name": "UniSmart SOA - REST API Collection",
+    "description": "Collection complète pour tester l'authentification, le RBAC, le CRUD académique, Smart Advisor, Tutorat, Demandes, Rendez-vous, Salles et XML/XSD/XPath.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/unismart-backend/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth & Sécurité",
+      "item": [
+        {
+          "name": "Health Check (Public)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/auth/health" }
+        },
+        {
+          "name": "Login Admin (sauvegarde JWT)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.collectionVariables.set('token', data.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"email\":\"admin@unismart.edu\",\"password\":\"UniSmart2026!\",\"rememberMe\":true}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login Étudiant (Omar Tazi)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"email\":\"omar.tazi@unismart.edu\",\"password\":\"UniSmart2026!\"}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Profil Courant (/auth/me)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "Test Erreur 401 - Sans Jeton",
+          "request": { "method": "GET", "url": "{{baseUrl}}/students" }
+        }
+      ]
+    },
+    {
+      "name": "2. Gestion Académique (CRUD)",
+      "item": [
+        {
+          "name": "Lister Départements",
+          "request": { "method": "GET", "url": "{{baseUrl}}/departments" }
+        },
+        {
+          "name": "Rechercher Étudiants",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/students?q=Omar"
+          }
+        },
+        {
+          "name": "Dossier Académique Étudiant #2",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/students/2/record"
+          }
+        },
+        {
+          "name": "Saisir une Note (déclenche Smart Advisor)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"enrollmentId\":4,\"evaluationType\":\"TP\",\"score\":7.5,\"weight\":0.3,\"comment\":\"Travail incomplet\"}" },
+            "url": "{{baseUrl}}/grades"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Smart Academic Advisor",
+      "item": [
+        {
+          "name": "Dashboard Risques & Alertes",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/advisor/dashboard"
+          }
+        },
+        {
+          "name": "Recommandations Étudiant #2",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/advisor/student/2"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Tutorat, Demandes, RDV & Salles",
+      "item": [
+        {
+          "name": "Rechercher Tuteurs en SOA-301",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/tutoring/tutors?courseId=1"
+          }
+        },
+        {
+          "name": "Lister Demandes Administratives",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/requests"
+          }
+        },
+        {
+          "name": "Réserver Salle (Test Conflit 409 si chevauchement)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"roomId\":2,\"courseId\":1,\"startTime\":\"2026-12-10T09:00:00\",\"endTime\":\"2026-12-10T11:00:00\",\"purpose\":\"Soutenance SOA\"}" },
+            "url": "{{baseUrl}}/reservations"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. XML / XSD / XPath",
+      "item": [
+        {
+          "name": "Valider tous les documents XML/XSD",
+          "request": { "method": "GET", "url": "{{baseUrl}}/xml/validate-all" }
+        },
+        {
+          "name": "Exécuter les requêtes XPath académiques",
+          "request": { "method": "GET", "url": "{{baseUrl}}/xml/xpath-demo" }
+        }
+      ]
+    }
+  ]
+}
